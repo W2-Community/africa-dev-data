@@ -1,0 +1,25 @@
+name: Remove a repository
+description: Ask for a repository to be removed from the registry
+labels: ["removal"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your relation to it
+      options:
+        - I own this personal repository
+        - I can act for the organisation that owns it
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything else (optional)

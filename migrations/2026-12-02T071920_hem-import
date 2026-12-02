@@ -1,0 +1,20 @@
+-- Imported by HEM (Hashed Emergent), not submitted by the repositories' owners.
+-- Source: the dashboard's published top projects, snapshot 20261005T130551, quarters 2025-Q4 to 2026-Q3.
+-- Rule: organisation-owned, 20 or more active developers, tracked African developers at least 10% of them.
+-- Ecosystems as Electric Capital tags them. Owners can remove a line with reprem.
+repadd Stellar https://github.com/Commitlabs-Org/Commitlabs-Frontend
+repadd Stellar https://github.com/CredenceOrg/Credence-Backend
+repadd Stellar https://github.com/Disciplr-Org/Disciplr-backend
+repadd Stellar https://github.com/Fluxora-Org/Fluxora-Backend
+repadd Stellar https://github.com/Fluxora-Org/Fluxora-Contracts
+repadd Stellar https://github.com/Fluxora-Org/Fluxora-Frontend
+repadd Stellar https://github.com/LabsCrypt/remitlend
+repadd Stellar https://github.com/Predictify-org/predictify-contracts
+repadd Starknet https://github.com/Pulsefy/Lumenpulse
+repadd Stellar https://github.com/Pulsefy/Lumenpulse
+repadd Stellar https://github.com/Pulsefy/QiuckEx
+repadd Stellar https://github.com/Pulsefy/Soter
+repadd Stellar https://github.com/QuickLendX/quicklendx-protocol
+repadd Stellar https://github.com/Remitwise-Org/Remitwise-Contracts
+repadd Stellar https://github.com/Remitwise-Org/Remitwise-Frontend
+repadd Stellar https://github.com/StellarLend/stellarlend-contracts

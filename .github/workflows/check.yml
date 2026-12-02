@@ -1,0 +1,68 @@
+name: Registry check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The rules, ecosystem list, community list and maintainer list come from the
+      # BASE branch, so a pull request cannot change what it is checked against.
+      - name: Check out the base branch (trusted rules)
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - name: Check out the pull request (data only, never executed)
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: List changed files
+        working-directory: head
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --name-status "$BASE_SHA...$HEAD_SHA" > ../changed.txt && cat ../changed.txt
+
+      - name: Validate the submission
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          python base/tools/validate.py --base-dir base --head-dir head \
+            --diff changed.txt --pr-author "$PR_AUTHOR" --summary report.md
+        continue-on-error: false
+
+      - name: Publish the report
+        if: always()
+        run: test -f report.md && cat report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  main:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover tests
+      - name: Whole registry
+        run: python tools/validate.py --summary report.md && cat report.md >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,23 @@
+name: Add a community
+description: Ask for your developer community to be added to communities.txt
+labels: ["community"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Community name and link
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Short name for the file (lowercase, digits, hyphens)
+      placeholder: web3-lagos
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: Where it is based and what it does
+    validations:
+      required: true

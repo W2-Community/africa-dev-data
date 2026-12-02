@@ -1,0 +1,12 @@
+[
+  {"name": "accepted", "color": "1a7f37", "description": "Merged into the registry"},
+  {"name": "needs-classification", "color": "bf8700", "description": "Has Unclassified lines; a maintainer sets the ecosystem"},
+  {"name": "hem-import", "color": "0969da", "description": "Imported by Hashed Emergent from data it already holds"},
+  {"name": "rejected:not-crypto", "color": "cf222e", "description": "No crypto or web3 code"},
+  {"name": "rejected:not-owner", "color": "cf222e", "description": "Someone else's personal repository"},
+  {"name": "rejected:fork", "color": "cf222e", "description": "A fork; submit the original"},
+  {"name": "rejected:no-activity", "color": "cf222e", "description": "Empty, placeholder, or created only to be listed"},
+  {"name": "duplicate", "color": "6e7781", "description": "Already in the registry under that ecosystem"},
+  {"name": "removal", "color": "6e7781", "description": "A request to remove a repository"},
+  {"name": "community", "color": "8250df", "description": "A request to add a community"}
+]
