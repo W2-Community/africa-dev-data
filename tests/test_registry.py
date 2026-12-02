@@ -212,6 +212,22 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(signals.detect({"package.json": "{not json"}, [], [])["signals"], [])
 
 
+class UpstreamTest(unittest.TestCase):
+    def test_sends_only_classified_repos_ec_lacks(self):
+        import subprocess
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            ec = tmp / "ec.txt"
+            ec.write_text("https://github.com/Commitlabs-Org/Commitlabs-Frontend\n")
+            out = subprocess.run([sys.executable, str(registry.ROOT / "tools" / "upstream.py"), "--ec-repos", str(ec)],
+                                 capture_output=True, text=True, check=True).stdout
+            self.assertNotIn("Commitlabs-Frontend", out)
+            self.assertIn("repadd Stellar https://github.com/StellarLend/stellarlend-contracts", out)
+            self.assertNotIn("Unclassified", out)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class WholeRegistryTest(unittest.TestCase):
     def test_repository_itself_is_valid(self):
         rep = validate.Report()
