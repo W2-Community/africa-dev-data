@@ -49,6 +49,10 @@ repository can be added by anyone.
 A check runs automatically within a minute or two. Open the **Checks** tab
 on your pull request to see its report.
 
+If your GitHub account is very new, GitHub holds the check until a
+maintainer starts it. You don't need to do anything; it starts when a
+maintainer looks at your pull request.
+
 - **Errors** must be fixed. Edit your file in the same pull request: open
   the **Files changed** tab, click the "..." menu on your file and choose
   **Edit file**.
