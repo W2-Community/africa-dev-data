@@ -1,6 +1,12 @@
 # Keeps the workflow's actions current. The check is what stands between a
 # pull request and the registry, so its actions are pinned to commits and
 # updated only through a reviewed pull request.
+#
+# The check refuses Dependabot's own pull requests on purpose: Dependabot is
+# not a maintainer, and only maintainers change files outside migrations/.
+# Treat its pull request as the notice. A maintainer makes the same change in
+# their own pull request, checks the new commit against the action's release,
+# and closes Dependabot's.
 version: 2
 updates:
   - package-ecosystem: github-actions
