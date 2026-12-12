@@ -1,0 +1,36 @@
+-- Submitted by Olanetsoft with tools/scan.py, reviewed by hand.
+-- Ecosystems set from the repository name or description where it names a chain; otherwise the scanner's suggestion.
+repadd Midnight https://github.com/Olanetsoft/compact-by-example
+repadd Midnight https://github.com/Olanetsoft/midnight-mcp
+repadd Midnight https://github.com/Olanetsoft/create-mn-app
+repadd Ethereum https://github.com/Olanetsoft/ZK-unbanked-demo
+repadd Ethereum https://github.com/Olanetsoft/quest-verification-api
+repadd Ethereum https://github.com/Olanetsoft/erc-4626-assertions-demo
+repadd Ethereum https://github.com/Olanetsoft/bridge-existing-ERC20-token-with-ITS
+repadd Ethereum https://github.com/Olanetsoft/multichain-tax-contract-with-its-example
+repadd Ethereum https://github.com/Olanetsoft/multichain-token-example-with-interchain-token-service
+repadd Base https://github.com/Olanetsoft/token-migrate-frame-with-its
+repadd Base https://github.com/Olanetsoft/its-frame-workshop
+repadd Base https://github.com/Olanetsoft/gmp-frame-workshop
+repadd Ethereum https://github.com/Olanetsoft/javascript-on-chain-demo
+repadd Ethereum https://github.com/Olanetsoft/protocol-explorer-demo-with-axelar
+repadd Ethereum https://github.com/Olanetsoft/create-new-interchain-token-programmatically-workshop
+repadd Scroll https://github.com/Olanetsoft/scroll-interchain-dapp-workshop-with-axelar
+repadd Ethereum https://github.com/Olanetsoft/interchain-token-service-demo
+repadd Ethereum https://github.com/Olanetsoft/level-up-lessons
+repadd Ethereum https://github.com/Olanetsoft/devfest-lagos-student-edition-demo-with-axelar
+repadd Ethereum https://github.com/Olanetsoft/dev3con-interchain-dapp-demo
+repadd Ethereum https://github.com/Olanetsoft/javascript-in-web3-demo
+repadd Polygon https://github.com/Olanetsoft/polygon-workshop-interchain-dapp
+repadd Polygon https://github.com/Olanetsoft/axelar-interchain-workshop-polygon-guild-abuja
+repadd Linea https://github.com/Olanetsoft/linea-interchain-workshop-with-axelar
+repadd Ethereum https://github.com/Olanetsoft/cosmos-project-demo
+repadd Ethereum https://github.com/Olanetsoft/nft-project-with-truffle-stack
+repadd Ethereum https://github.com/Olanetsoft/usdcdemo-frontend
+repadd Starknet https://github.com/Olanetsoft/deploy-erc2o-token-with-Starknet
+repadd "Lens Protocol" https://github.com/Olanetsoft/decentralize-social-media-app-with-lens-protocol
+repadd Ethereum https://github.com/Olanetsoft/whitelist-smart-contract
+repadd Ethereum https://github.com/Olanetsoft/newsfeed-be
+repadd Ethereum https://github.com/Olanetsoft/newsfeed-fe
+repadd Ethereum https://github.com/Olanetsoft/buymeacoffee-fe
+repadd Ethereum https://github.com/Olanetsoft/buymeacoffee-be
