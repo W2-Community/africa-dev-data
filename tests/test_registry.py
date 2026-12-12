@@ -228,6 +228,66 @@ class UpstreamTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class UpstreamRemovalTest(unittest.TestCase):
+    """A removal here reaches Electric Capital, but only for what this registry sent."""
+
+    def setUp(self):
+        sys.path.insert(0, str(registry.ROOT / "tools"))
+        import upstream
+        self.upstream = upstream
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def row(self, eco, url, tags=()):
+        return {"ecosystem": eco, "url": url, "tags": list(tags)}
+
+    def record(self, name, text):
+        (self.tmp / name).write_text(text)
+        return self.upstream.sent_before(self.tmp)
+
+    def test_nothing_sent_before(self):
+        adds, rems = self.upstream.build([self.row("Stellar", "https://github.com/org/a", ["#sdk"])], set(), self.upstream.sent_before(self.tmp / "none"))
+        self.assertEqual(adds, ["repadd Stellar https://github.com/org/a #sdk"])
+        self.assertEqual(rems, [])
+
+    def test_sent_once_is_not_sent_again(self):
+        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Stellar https://github.com/org/a\n")
+        adds, rems = self.upstream.build([self.row("Stellar", "https://github.com/org/a"), self.row("Base", "https://github.com/org/b")], set(), sent)
+        self.assertEqual(adds, ["repadd Base https://github.com/org/b"])
+        self.assertEqual(rems, [])
+
+    def test_removed_here_after_sending_is_removed_upstream_once(self):
+        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "BNB Chain" https://github.com/org/a\nrepadd Base https://github.com/org/b\n')
+        adds, rems = self.upstream.build([self.row("Base", "https://github.com/org/b")], {"https://github.com/org/b"}, sent)
+        self.assertEqual(adds, [])
+        self.assertEqual(rems, ['reprem "BNB Chain" https://github.com/org/a'])
+        sent = self.record("2027-04-05T000000_africa_dev_data", 'reprem "BNB Chain" https://github.com/org/a\n')
+        self.assertEqual(self.upstream.build([self.row("Base", "https://github.com/org/b")], set(), sent), ([], []))
+
+    def test_never_removes_what_electric_capital_found_itself(self):
+        # org/c is tracked by Electric Capital, was never sent by us, and was removed here.
+        adds, rems = self.upstream.build([], {"https://github.com/org/c"}, self.upstream.sent_before(self.tmp))
+        self.assertEqual((adds, rems), ([], []))
+
+    def test_reclassified_here_moves_upstream(self):
+        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Ethereum https://github.com/org/a\n")
+        adds, rems = self.upstream.build([self.row("Scroll", "https://github.com/org/a")], set(), sent)
+        self.assertEqual(adds, ["repadd Scroll https://github.com/org/a"])
+        self.assertEqual(rems, ["reprem Ethereum https://github.com/org/a"])
+
+
+class EcosystemRefreshTest(unittest.TestCase):
+    def test_compare_reports_new_gone_and_names_still_in_use(self):
+        import refresh_ecosystems
+        added, removed, broken = refresh_ecosystems.compare(
+            {"Stellar", "Liquidium Finance", "Old Chain"}, {"Stellar", "Liquidium", "Robinhood Chain"}, {"Stellar", "Liquidium Finance"})
+        self.assertEqual(added, ["Liquidium", "Robinhood Chain"])
+        self.assertEqual(removed, ["Liquidium Finance", "Old Chain"])
+        self.assertEqual(broken, ["Liquidium Finance"])
+
+
 class WholeRegistryTest(unittest.TestCase):
     def test_repository_itself_is_valid(self):
         rep = validate.Report()

@@ -17,20 +17,20 @@ jobs:
       # The rules, ecosystem list, community list and maintainer list come from the
       # BASE branch, so a pull request cannot change what it is checked against.
       - name: Check out the base branch (trusted rules)
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
 
       - name: Check out the pull request (data only, never executed)
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: head
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
@@ -54,12 +54,30 @@ jobs:
         if: always()
         run: test -f report.md && cat report.md >> "$GITHUB_STEP_SUMMARY" || true
 
+  # The unit tests, run on the pull request's own code so a change to tools/
+  # is tested before it is merged. This job gets no token and no secrets, and
+  # a fork's pull request has read-only access, so running its code is safe.
+  # It decides nothing about a submission: the job above does that, with the
+  # rules from main.
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover tests
+
   main:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
       - name: Unit tests

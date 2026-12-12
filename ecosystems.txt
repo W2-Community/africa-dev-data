@@ -1,5 +1,5 @@
 # Electric Capital ecosystem names a submission may use (published crypto ecosystems and stacks).
-# Snapshot 20261005T130551. Refresh with tools/refresh_ecosystems.py. "Unclassified" is also accepted.
+# Snapshot 20261211T131225. Refresh with tools/refresh_ecosystems.py. "Unclassified" is also accepted.
 .bit - Previously DAS
 0.exchange
 01coin
@@ -1189,6 +1189,7 @@ bird.money
 Birdchain
 Birds
 Birdy Finance
+Biribi
 BiShares
 Bismuth
 Bison
@@ -1406,6 +1407,7 @@ BitU Protocol
 Bitunix
 BitUP Token
 bitUSD
+BitVault
 Bitvavo
 BitVM
 Bitvolt
@@ -5759,6 +5761,7 @@ LBTCX
 LCG
 lcnem
 LCX
+LCX Liberty DEX
 ldclabs
 LeaCoin
 Lead Wallet
@@ -8427,6 +8430,7 @@ RNDM Labs
 ROAD
 RoBET
 Robinhood
+Robinhood Chain
 Robo Advisor for Yield
 Robo-Vault
 RoboCalls
@@ -10882,6 +10886,7 @@ Wrapped LEO
 Wrapped NXM
 Wrapped Origin Axie
 Wrapped Virgin Gen-0 CryptoKitties
+Writz Protocol
 WrkzCoin
 WTF.Academy
 Wunderbar Network

@@ -106,6 +106,10 @@ repadd Unclassified https://github.com/ada/hackathon-dapp
 - Tags are optional, for example `#protocol`, `#sdk`, `#developer-tool`
   or `#wallet`.
 - Lines starting with `--` or `#` are comments.
+- One pull request can add up to 500 lines. Split a larger list across
+  pull requests.
+- Use the repository's current URL. If it was renamed or moved, the check
+  tells you the new one.
 
 This is the same format as Electric Capital's
 [open-dev-data](https://github.com/electric-capital/open-dev-data), so
@@ -119,12 +123,14 @@ accepted repositories can be sent on to that dataset unchanged.
    - the ecosystems are known
    - your code shows crypto signals
 
-   Its report is on the pull request's "Checks" tab.
+   Its report is on the pull request's "Checks" tab. If your GitHub
+   account is very new, GitHub holds the check until a maintainer starts
+   it.
 2. **A maintainer reviews it within 7 days** and merges it, or closes it
    with a reason label. The rules are in [POLICY.md](POLICY.md).
 3. **The next quarterly release** of the Developer Report reads the
-   registry at a fixed commit and records which commit it used in
-   [releases/](releases/).
+   registry at a fixed commit. From release 2027-Q1, the first to read
+   the registry, that commit is recorded in [releases/](releases/).
 
 ## How a repository affects the report
 
@@ -140,15 +146,44 @@ Adding a repository **does not add anyone to the numbers by itself**.
   developer is named, and only organisation repositories are ever named.
 
 Repositories Electric Capital doesn't track yet are read directly from
-GitHub. Hashed Emergent also sends accepted repositories to Electric
-Capital's open-dev-data once a quarter, so they join the shared dataset
-too.
+GitHub, with two differences from Electric Capital's own counting:
+
+- **Default branch only.** Electric Capital counts commits on every
+  branch and tag. For a repository read from the registry, only commits
+  on the default branch count, so its figure can be lower.
+- **One GitHub account is one developer.** Electric Capital merges a
+  person's several accounts into one developer. Registry commits are
+  matched by GitHub account, so a developer who appears in both sources
+  under the same account is counted once.
+
+Hashed Emergent also sends accepted repositories to Electric Capital's
+open-dev-data once a quarter. Electric Capital reviews that pull request
+on its own schedule, which can take weeks, so we can't say when a
+repository will appear in their dataset.
+
+## What is public about you
+
+The registry lists repositories, never people. But a personal
+repository's URL contains its owner's GitHub username, and that URL is
+public here and in Electric Capital's dataset once it is sent on. Submit a
+personal repository only if you are comfortable with that.
 
 ## Removing a repository
 
 Add a new migration file with `reprem <ecosystem> <url>`, or open an issue.
 Owners of personal repositories can remove them at any time, and it takes
-effect from the next release.
+effect from the next release. If the repository was already sent to
+Electric Capital, the next quarterly pull request to them asks for its
+removal too; they decide when that happens.
+
+## Questions, appeals and conduct
+
+- **A question or an appeal:** open an
+  [issue](../../issues/new/choose).
+- **How we behave here:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- **A way round the check, or another security problem:** report it
+  privately, as [SECURITY.md](SECURITY.md) describes.
+- **How the check was tested:** [tests/README.md](tests/README.md).
 
 ## Licence
 

@@ -8,5 +8,7 @@
   {"name": "rejected:no-activity", "color": "cf222e", "description": "Empty, placeholder, or created only to be listed"},
   {"name": "duplicate", "color": "6e7781", "description": "Already in the registry under that ecosystem"},
   {"name": "removal", "color": "6e7781", "description": "A request to remove a repository"},
-  {"name": "community", "color": "8250df", "description": "A request to add a community"}
+  {"name": "community", "color": "8250df", "description": "A request to add a community"},
+  {"name": "appeal", "color": "8250df", "description": "Asks for a decision to be looked at again"},
+  {"name": "question", "color": "6e7781", "description": "A question about submitting, the check or the policy"}
 ]

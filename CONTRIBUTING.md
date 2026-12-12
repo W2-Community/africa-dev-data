@@ -23,6 +23,11 @@ repadd Stellar https://github.com/your-name/your-repo
 A personal repository can only be added by its owner. An organisation's
 repository can be added by anyone.
 
+- One pull request can add up to 500 lines.
+- If a repository was renamed or moved, use its current URL.
+- A personal repository's URL shows your GitHub username, here and in
+  Electric Capital's dataset once it is sent on.
+
 ## 2. Create your file
 
 1. Open the [migrations folder](../../tree/main/migrations).
