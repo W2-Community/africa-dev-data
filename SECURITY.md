@@ -18,7 +18,7 @@ anything else here.
 Report it privately. Don't open a public issue or pull request.
 
 Use **Report a vulnerability** on this repository's
-[Security tab](../../security/advisories/new). Only the maintainers see
+[Security tab](../../security/advisories/new). Only the repository's administrators see
 the report.
 
 We answer within 7 days. Once it is fixed we credit you in the fix,

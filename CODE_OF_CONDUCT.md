@@ -62,7 +62,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
 the private report form on this repository's
 [Security tab](../../security/advisories/new) ("Report a vulnerability"). Use it for
-conduct reports too: only the maintainers listed in `MAINTAINERS` see what
+conduct reports too: only the repository's administrators see what
 you send.
 All complaints will be reviewed and investigated promptly and fairly.
 
