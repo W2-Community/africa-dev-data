@@ -1,0 +1,10 @@
+name: Ask a question
+description: Something about submitting, the check or the policy is unclear
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true

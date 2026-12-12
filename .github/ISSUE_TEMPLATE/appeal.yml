@@ -1,0 +1,18 @@
+name: Appeal a decision
+description: Ask for a closed or rejected pull request to be looked at again
+labels: ["appeal"]
+body:
+  - type: input
+    id: pr
+    attributes:
+      label: Pull request
+      placeholder: "https://github.com/W2-Community/africa-dev-data/pull/123"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the decision should change
+      description: For example, where the crypto or web3 code is, or what the reviewer missed.
+    validations:
+      required: true

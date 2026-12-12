@@ -1,0 +1,29 @@
+name: Ecosystem list
+
+# Electric Capital adds and renames ecosystems every week. This compares
+# ecosystems.txt with their newest data snapshot once a month and fails when
+# the list is out of date, so a maintainer refreshes it in a pull request
+# (tools/refresh_ecosystems.py --latest). It reads only and changes nothing.
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb==1.5.6
+      - name: Compare with the newest snapshot
+        run: python tools/refresh_ecosystems.py --latest --check | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash -o pipefail {0}

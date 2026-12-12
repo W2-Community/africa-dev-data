@@ -1,0 +1,9 @@
+# Keeps the workflow's actions current. The check is what stands between a
+# pull request and the registry, so its actions are pinned to commits and
+# updated only through a reviewed pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
