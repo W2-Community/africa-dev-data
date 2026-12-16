@@ -181,6 +181,55 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(len(rep.warnings), 3)
 
 
+class EcosystemRenameTests(unittest.TestCase):
+    """Electric Capital renames Stellar, which the seed file uses, to "Stellar Network"."""
+
+    MOVE = 'reprem Stellar https://github.com/org-a/contracts\nrepadd "Stellar Network" https://github.com/org-a/contracts #protocol\n'
+
+    def setUp(self):
+        self.r = Repo()
+
+    def tearDown(self):
+        self.r.close()
+
+    def rename(self, d):
+        (d / "ecosystems.txt").write_text("# header\nEthereum\nStellar Network\nBNB Chain\n")
+
+    def whole(self, d):
+        rep = validate.Report()
+        validate.check_whole(d, rep)
+        return rep.errors
+
+    def test_old_files_stay_valid_once_moved(self):
+        self.rename(self.r.base)
+        self.assertTrue(any("listed under 'Stellar'" in e for e in self.whole(self.r.base)))
+        self.r.add("2026-12-02T100000_move", self.MOVE, both=True)
+        self.assertEqual(self.whole(self.r.base), [])
+
+    def test_refresh_and_move_in_one_pull_request(self):
+        self.rename(self.r.head)
+        d = self.r.add("2026-12-02T100000_move", self.MOVE)
+        self.assertEqual(self.r.run(d + "\nM\tecosystems.txt", "maintainer-one").errors, [])
+
+    def test_refresh_without_the_move_is_refused(self):
+        self.rename(self.r.head)
+        errors = self.r.run("M\tecosystems.txt", "maintainer-one").errors
+        self.assertEqual(len(errors), 1)
+        self.assertIn("new ecosystems.txt drops", errors[0])
+
+    def test_owner_can_remove_under_a_renamed_name(self):
+        self.rename(self.r.base)
+        d = self.r.add("2026-12-02T100000_b", "reprem Stellar https://github.com/org-a/contracts\n")
+        self.assertEqual(self.r.run(d, "b", {"org-a/contracts": facts("org-a", "contracts")}).errors, [])
+
+    def test_only_a_maintainers_list_counts(self):
+        self.rename(self.r.head)
+        d = self.r.add("2026-12-02T100000_a", 'repadd "Stellar Network" https://github.com/org/x\n')
+        text = " ".join(self.r.run(d + "\nM\tecosystems.txt", "a").errors)
+        self.assertIn("only maintainers", text)
+        self.assertIn("unknown ecosystem 'Stellar Network'", text)
+
+
 class SignalTests(unittest.TestCase):
     def test_stellar_beats_generic_evm(self):
         found = signals.detect({"package.json": '{"dependencies": {"@stellar/stellar-sdk": "1", "ethers": "6"}}'}, [], [])
@@ -276,6 +325,29 @@ class UpstreamRemovalTest(unittest.TestCase):
         adds, rems = self.upstream.build([self.row("Scroll", "https://github.com/org/a")], set(), sent)
         self.assertEqual(adds, ["repadd Scroll https://github.com/org/a"])
         self.assertEqual(rems, ["reprem Ethereum https://github.com/org/a"])
+
+    def test_reclassified_after_electric_capital_tracks_it(self):
+        # The usual case: Electric Capital merged what we sent, so it tracks org/a.
+        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Ethereum https://github.com/org/a\n")
+        adds, rems = self.upstream.build([self.row("Scroll", "https://github.com/org/a")], {"https://github.com/org/a"}, sent,
+                                         {"Ethereum", "Scroll"})
+        self.assertEqual(adds, ["repadd Scroll https://github.com/org/a"])
+        self.assertEqual(rems, ["reprem Ethereum https://github.com/org/a"])
+
+    def test_renamed_by_electric_capital_sends_nothing(self):
+        # Electric Capital renamed "Liquidium Finance" and moved org/a itself; the registry followed.
+        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "Liquidium Finance" https://github.com/org/a\n')
+        tracked, live = {"https://github.com/org/a"}, {"Liquidium"}
+        current = [self.row("Liquidium", "https://github.com/org/a")]
+        self.assertEqual(self.upstream.build(current, tracked, sent, live), ([], []))
+        self.assertEqual(self.upstream.stranded(current, tracked, sent, live), [])
+
+    def test_removed_after_a_rename_is_left_to_a_maintainer(self):
+        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "Liquidium Finance" https://github.com/org/a\n')
+        tracked, live = {"https://github.com/org/a"}, {"Liquidium"}
+        self.assertEqual(self.upstream.build([], tracked, sent, live), ([], []))
+        self.assertEqual(self.upstream.stranded([], tracked, sent, live), ["https://github.com/org/a"])
+        self.assertEqual(self.upstream.stranded([], set(), sent, live), [])  # Electric Capital no longer has it
 
 
 class EcosystemRefreshTest(unittest.TestCase):

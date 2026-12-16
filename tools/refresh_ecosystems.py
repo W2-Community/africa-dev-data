@@ -15,7 +15,9 @@ is refused by the check; a name Electric Capital has renamed still passes here
 and then fails their validator when sent on. So the list is checked monthly
 (.github/workflows/ecosystems.yml) and refreshed in a reviewed pull request.
 A name that disappears while the registry still uses it is reported: it was
-renamed or removed upstream, and those lines need a maintainer.
+renamed or removed upstream. The pull request that refreshes the list also
+moves those repositories, in a new migration file that reprems each one and
+repadds it under the new name. The check refuses the refresh until it does.
 """
 
 from __future__ import annotations
@@ -103,7 +105,8 @@ def main() -> int:
             print(f"\n{label}:")
             print("\n".join(f"  {n}" for n in items))
     if broken:
-        print("\nStill used by the registry, so these lines need a maintainer before the list is refreshed:")
+        print("\nStill used by the registry. In the pull request that refreshes the list, move each repository "
+              "listed under these names (reprem it, then repadd it under the new name):")
         print("\n".join(f"  {n}" for n in broken))
 
     if a.check:

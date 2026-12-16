@@ -22,8 +22,14 @@ writes: use --record for the file you actually send, and commit it. Only
 repositories this registry sent are ever removed upstream, never ones Electric
 Capital found by itself.
 
-Before opening the pull request, check the file with Electric Capital's own
-tool, because their ecosystem names change between our refreshes:
+A repository this registry sent and has since moved to another ecosystem is
+sent again under the new one, with a reprem for the old one, even though
+Electric Capital already tracks it.
+
+Refresh ecosystems.txt first: a name Electric Capital has renamed since is
+then left out of the reprem lines, because their own migration already moved
+it. Before opening the pull request, check the file with Electric Capital's
+own tool, because their ecosystem names change between our refreshes:
 
     uv tool install open-dev-data
     cp <file> <fork of electric-capital/open-dev-data>/migrations/
@@ -55,15 +61,38 @@ def sent_before(directory: Path) -> dict[tuple[str, str], dict]:
     return state.pairs
 
 
-def build(current: list[dict], tracked: set[str], sent: dict[tuple[str, str], dict]) -> tuple[list[str], list[str]]:
-    """Returns (repadd lines, reprem lines) for the next file to Electric Capital."""
+def build(current: list[dict], tracked: set[str], sent: dict[tuple[str, str], dict],
+          live: set[str] | None = None) -> tuple[list[str], list[str]]:
+    """Returns (repadd lines, reprem lines) for the next file to Electric Capital.
+
+    live: the ecosystem names Electric Capital has now (ecosystems.txt). A name
+    something was sent under that has since gone was renamed or removed by
+    Electric Capital, whose own migration moved its repositories, so no line
+    names it. None treats every name as live.
+    """
+    def is_live(eco: str) -> bool:
+        return live is None or eco in live
+
     classified = [r for r in current if r["ecosystem"] != registry.UNCLASSIFIED]
     here = {(r["ecosystem"], r["url"].lower()) for r in classified}
+    # Electric Capital tracks what this registry sent because we sent it, so a
+    # reclassification here still has to reach them.
+    ours = {url for (eco, url) in sent if is_live(eco)}
     adds = [f"repadd {registry.quote(r['ecosystem'])} {r['url']}" + "".join(f" {t}" for t in r["tags"])
-            for r in classified if r["url"].lower() not in tracked and (r["ecosystem"], r["url"].lower()) not in sent]
+            for r in classified if (r["ecosystem"], r["url"].lower()) not in sent
+            and (r["url"].lower() not in tracked or r["url"].lower() in ours)]
     removals = [f"reprem {registry.quote(v['ecosystem'])} {v['url']}"
-                for k, v in sorted(sent.items(), key=lambda kv: (kv[1]["url"].lower(), kv[1]["ecosystem"])) if k not in here]
+                for k, v in sorted(sent.items(), key=lambda kv: (kv[1]["url"].lower(), kv[1]["ecosystem"]))
+                if k not in here and is_live(v["ecosystem"])]
     return adds, removals
+
+
+def stranded(current: list[dict], tracked: set[str], sent: dict[tuple[str, str], dict], live: set[str]) -> list[str]:
+    """Removed here, but sent under a name Electric Capital has since renamed or removed, and still
+    tracked by them: build() can't name its ecosystem, so a maintainer writes that reprem by hand."""
+    here = {r["url"].lower() for r in current}
+    return sorted({v["url"] for v in sent.values()
+                   if v["ecosystem"] not in live and v["url"].lower() not in here and v["url"].lower() in tracked})
 
 
 def main() -> int:
@@ -85,7 +114,11 @@ def main() -> int:
         except registry.ParseError:
             continue
 
-    adds, removals = build(state.repos(), tracked, sent_before(a.sent_dir))
+    sent, live = sent_before(a.sent_dir), registry.ecosystems(registry.ROOT)
+    adds, removals = build(state.repos(), tracked, sent, live)
+    for url in stranded(state.repos(), tracked, sent, live):
+        print(f"warning: {url} was removed here, but was sent under an ecosystem Electric Capital has since renamed "
+              f"or removed. Find its ecosystem in their data and add the reprem line by hand.", file=sys.stderr)
     held = sum(1 for r in state.repos() if r["ecosystem"] == registry.UNCLASSIFIED)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H%M%S")
     lines = [

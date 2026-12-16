@@ -60,9 +60,12 @@ def check_whole(root: Path, report: Report) -> None:
     for mig in migs:
         if mig.community and mig.community not in comms:
             report.errors.append(f"{mig.path.name}: unknown community '{mig.community}' (see communities.txt)")
-        for c in mig.commands:
-            if c.keyword in {"repadd", "reprem"} and c.args[0] not in ecos:
-                report.errors.append(f"{mig.path.name}:{c.line_no}: unknown ecosystem '{c.args[0]}' (see ecosystems.txt, or use Unclassified)")
+    # Ecosystems are checked on what the registry holds now, not on every line ever merged. Migration
+    # files never change, so a name Electric Capital renames later must not fail the files that used it.
+    for r in state.repos():
+        if r["ecosystem"] not in ecos:
+            report.errors.append(f"{r['url']} is listed under '{r['ecosystem']}', which is not in ecosystems.txt. If Electric Capital "
+                                 f"renamed it, move the repository in a new file: reprem it, then repadd it under the new name.")
     report.notes.append(f"{len(migs)} migration files, {len(state.pairs)} repository-ecosystem entries.")
 
 
@@ -82,6 +85,7 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
     ecos, comms = registry.ecosystems(base), registry.communities(base)
 
     new_files = []
+    list_changed = False
     for status, path in diff:
         if path.startswith("migrations/") and status == "A":
             new_files.append(head / path)
@@ -89,7 +93,14 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
             report.errors.append(f"{path}: existing migration files are history and cannot be changed or deleted. Add a new file instead (reprem removes a repository).")
         elif not is_maintainer:
             report.errors.append(f"{path}: only maintainers change files outside migrations/. Put your submission in one new file under migrations/.")
-    if not new_files:
+        elif path == "ecosystems.txt" and status != "D":
+            list_changed = True
+    if list_changed:
+        # A maintainer refreshing the list moves the repositories under renamed names in the same pull
+        # request, so its files are checked against the new list. Only a maintainer's change counts.
+        ecos = registry.ecosystems(head)
+        report.notes.append("This pull request changes ecosystems.txt: its migration files are checked against the new list.")
+    if not new_files and not list_changed:
         if not report.errors:
             report.notes.append("No new migration files: nothing to check." + (" (maintainer change)" if is_maintainer else ""))
         return
@@ -124,7 +135,9 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
             if c.keyword not in {"repadd", "reprem"}:
                 continue
             eco = c.args[0]
-            if eco not in ecos:
+            # Only an addition needs a current name. A reprem names what is already listed (State.apply
+            # checks that), so a repository under a name Electric Capital has since renamed can still be removed.
+            if c.keyword == "repadd" and eco not in ecos:
                 report.errors.append(f"{where}: unknown ecosystem '{eco}'. Pick one from ecosystems.txt, or write Unclassified and a maintainer will choose.")
             if c.args[1].rstrip("/") != c.url:
                 report.notes.append(f"{where}: URL written as {c.args[1]}, read as {c.url}.")
@@ -132,6 +145,12 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
             to_lookup.setdefault(owner_repo.lower(), (owner_repo.split("/")[0], owner_repo.split("/")[1], []))[2].append((where, c))
         for p in state.apply(mig):
             report.errors.append(p)
+
+    if list_changed:
+        for r in state.repos():
+            if r["ecosystem"] not in ecos:
+                report.errors.append(f"{r['url']} is listed under '{r['ecosystem']}', which the new ecosystems.txt drops. "
+                                     f"Move it in this pull request: reprem it, then repadd it under the new name.")
 
     if total_lines > MAX_LINES:
         report.errors.append(f"{total_lines} lines in one pull request; the limit is {MAX_LINES}. Split it into several pull requests.")
