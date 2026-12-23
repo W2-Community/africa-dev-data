@@ -10,9 +10,11 @@ Keeps crypto ecosystems that are neither a category nor virtual, plus stacks
 (non-virtual children of "Tech Stacks"): the same rule the dashboard uses for
 what it publishes. Needs duckdb (`pip install duckdb`). Maintainers only.
 
-Electric Capital adds and renames ecosystems every week. A name missing here
-is refused by the check; a name Electric Capital has renamed still passes here
-and then fails their validator when sent on. So the list is checked monthly
+The Developer Report is computed from Electric Capital's data and matches a
+registry repository to an ecosystem by their exact name, so this list has to
+stay theirs. They add and rename ecosystems every week. A name missing here is
+refused by the check; a name they have renamed still passes here and then
+matches nothing in the report. So the list is checked monthly
 (.github/workflows/ecosystems.yml) and refreshed in a reviewed pull request.
 A name that disappears while the registry still uses it is reported: it was
 renamed or removed upstream. The pull request that refreshes the list also

@@ -1,6 +1,6 @@
 """
-Recognises crypto code in a repository and suggests an Electric Capital
-ecosystem for it. A suggestion only: a maintainer confirms every ecosystem
+Recognises crypto code in a repository and suggests an ecosystem
+for it. A suggestion only: a maintainer confirms every ecosystem
 before a pull request is merged, and "Unclassified" is always allowed.
 
 Signals come from dependency files, marker files, languages and topics.

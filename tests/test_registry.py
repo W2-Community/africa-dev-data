@@ -53,7 +53,7 @@ class Repo:
 
 
 class ParserTests(unittest.TestCase):
-    def test_split_quotes_like_ec(self):
+    def test_split_quotes(self):
         self.assertEqual(registry.split(' "BNB Chain" https://github.com/a/b #sdk'), ["BNB Chain", "https://github.com/a/b", "#sdk"])
         with self.assertRaises(registry.ParseError):
             registry.split(' "BNB Chain https://github.com/a/b')
@@ -163,10 +163,10 @@ class ValidatorTests(unittest.TestCase):
         rep = self.r.run("M\tREADME.md", "maintainer-one")
         self.assertEqual(rep.errors, [])
 
-    def test_maintainer_keywords(self):
+    def test_unknown_command(self):
         d = self.r.add("2026-12-02T100000_a", 'ecoadd "Lagos Chain"\n')
-        self.assertTrue(any("for maintainers" in e for e in self.r.run(d, "a").errors))
-        self.assertEqual(self.r.run(d, "maintainer-one").errors, [])
+        for author in ("a", "maintainer-one"):
+            self.assertTrue(any("unknown command" in e for e in self.r.run(d, author).errors))
 
     def test_removal_rules(self):
         d = self.r.add("2026-12-02T100000_b", "reprem Stellar https://github.com/org-a/contracts\n")
@@ -182,7 +182,7 @@ class ValidatorTests(unittest.TestCase):
 
 
 class EcosystemRenameTests(unittest.TestCase):
-    """Electric Capital renames Stellar, which the seed file uses, to "Stellar Network"."""
+    """The list renames Stellar, which the seed file uses, to "Stellar Network"."""
 
     MOVE = 'reprem Stellar https://github.com/org-a/contracts\nrepadd "Stellar Network" https://github.com/org-a/contracts #protocol\n'
 
@@ -261,93 +261,10 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(signals.detect({"package.json": "{not json"}, [], [])["signals"], [])
 
 
-class UpstreamTest(unittest.TestCase):
-    def test_sends_only_classified_repos_ec_lacks(self):
-        import subprocess
-        tmp = Path(tempfile.mkdtemp())
-        try:
-            ec = tmp / "ec.txt"
-            ec.write_text("https://github.com/Commitlabs-Org/Commitlabs-Frontend\n")
-            out = subprocess.run([sys.executable, str(registry.ROOT / "tools" / "upstream.py"), "--ec-repos", str(ec)],
-                                 capture_output=True, text=True, check=True).stdout
-            self.assertNotIn("Commitlabs-Frontend", out)
-            self.assertIn("repadd Stellar https://github.com/StellarLend/stellarlend-contracts", out)
-            self.assertNotIn("Unclassified", out)
-        finally:
-            shutil.rmtree(tmp)
-
-
-class UpstreamRemovalTest(unittest.TestCase):
-    """A removal here reaches Electric Capital, but only for what this registry sent."""
-
-    def setUp(self):
-        sys.path.insert(0, str(registry.ROOT / "tools"))
-        import upstream
-        self.upstream = upstream
-        self.tmp = Path(tempfile.mkdtemp())
-
-    def tearDown(self):
-        shutil.rmtree(self.tmp)
-
-    def row(self, eco, url, tags=()):
-        return {"ecosystem": eco, "url": url, "tags": list(tags)}
-
-    def record(self, name, text):
-        (self.tmp / name).write_text(text)
-        return self.upstream.sent_before(self.tmp)
-
-    def test_nothing_sent_before(self):
-        adds, rems = self.upstream.build([self.row("Stellar", "https://github.com/org/a", ["#sdk"])], set(), self.upstream.sent_before(self.tmp / "none"))
-        self.assertEqual(adds, ["repadd Stellar https://github.com/org/a #sdk"])
-        self.assertEqual(rems, [])
-
-    def test_sent_once_is_not_sent_again(self):
-        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Stellar https://github.com/org/a\n")
-        adds, rems = self.upstream.build([self.row("Stellar", "https://github.com/org/a"), self.row("Base", "https://github.com/org/b")], set(), sent)
-        self.assertEqual(adds, ["repadd Base https://github.com/org/b"])
-        self.assertEqual(rems, [])
-
-    def test_removed_here_after_sending_is_removed_upstream_once(self):
-        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "BNB Chain" https://github.com/org/a\nrepadd Base https://github.com/org/b\n')
-        adds, rems = self.upstream.build([self.row("Base", "https://github.com/org/b")], {"https://github.com/org/b"}, sent)
-        self.assertEqual(adds, [])
-        self.assertEqual(rems, ['reprem "BNB Chain" https://github.com/org/a'])
-        sent = self.record("2027-04-05T000000_africa_dev_data", 'reprem "BNB Chain" https://github.com/org/a\n')
-        self.assertEqual(self.upstream.build([self.row("Base", "https://github.com/org/b")], set(), sent), ([], []))
-
-    def test_never_removes_what_electric_capital_found_itself(self):
-        # org/c is tracked by Electric Capital, was never sent by us, and was removed here.
-        adds, rems = self.upstream.build([], {"https://github.com/org/c"}, self.upstream.sent_before(self.tmp))
-        self.assertEqual((adds, rems), ([], []))
-
-    def test_reclassified_here_moves_upstream(self):
-        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Ethereum https://github.com/org/a\n")
-        adds, rems = self.upstream.build([self.row("Scroll", "https://github.com/org/a")], set(), sent)
-        self.assertEqual(adds, ["repadd Scroll https://github.com/org/a"])
-        self.assertEqual(rems, ["reprem Ethereum https://github.com/org/a"])
-
-    def test_reclassified_after_electric_capital_tracks_it(self):
-        # The usual case: Electric Capital merged what we sent, so it tracks org/a.
-        sent = self.record("2027-01-05T000000_africa_dev_data", "repadd Ethereum https://github.com/org/a\n")
-        adds, rems = self.upstream.build([self.row("Scroll", "https://github.com/org/a")], {"https://github.com/org/a"}, sent,
-                                         {"Ethereum", "Scroll"})
-        self.assertEqual(adds, ["repadd Scroll https://github.com/org/a"])
-        self.assertEqual(rems, ["reprem Ethereum https://github.com/org/a"])
-
-    def test_renamed_by_electric_capital_sends_nothing(self):
-        # Electric Capital renamed "Liquidium Finance" and moved org/a itself; the registry followed.
-        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "Liquidium Finance" https://github.com/org/a\n')
-        tracked, live = {"https://github.com/org/a"}, {"Liquidium"}
-        current = [self.row("Liquidium", "https://github.com/org/a")]
-        self.assertEqual(self.upstream.build(current, tracked, sent, live), ([], []))
-        self.assertEqual(self.upstream.stranded(current, tracked, sent, live), [])
-
-    def test_removed_after_a_rename_is_left_to_a_maintainer(self):
-        sent = self.record("2027-01-05T000000_africa_dev_data", 'repadd "Liquidium Finance" https://github.com/org/a\n')
-        tracked, live = {"https://github.com/org/a"}, {"Liquidium"}
-        self.assertEqual(self.upstream.build([], tracked, sent, live), ([], []))
-        self.assertEqual(self.upstream.stranded([], tracked, sent, live), ["https://github.com/org/a"])
-        self.assertEqual(self.upstream.stranded([], set(), sent, live), [])  # Electric Capital no longer has it
+class EcosystemListTest(unittest.TestCase):
+    def test_every_suggested_ecosystem_is_in_the_list(self):
+        suggested = {eco for _, _, eco in signals.LIBRARIES.values()} | set(signals.LANGUAGES.values()) | set(signals.TOPIC_ECOSYSTEMS.values())
+        self.assertEqual(suggested - {None} - registry.ecosystems(), set())
 
 
 class EcosystemRefreshTest(unittest.TestCase):

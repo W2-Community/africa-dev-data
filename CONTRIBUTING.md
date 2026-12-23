@@ -17,7 +17,8 @@ repadd Stellar https://github.com/your-name/your-repo
   - Search [ecosystems.txt](ecosystems.txt) for the chain it runs on
     (Ethereum, Solana, Stellar, Base, Starknet...).
   - Put names with spaces in quotes, for example `"BNB Chain"`.
-  - Not sure? Write `Unclassified`.
+  - Not sure, or not in the list? Write `Unclassified`, and name the
+    ecosystem in your pull request if you know it.
 - **The third** is the repository's URL.
 
 A personal repository can only be added by its owner. An organisation's
@@ -25,8 +26,7 @@ repository can be added by anyone.
 
 - One pull request can add up to 500 lines.
 - If a repository was renamed or moved, use its current URL.
-- A personal repository's URL shows your GitHub username, here and in
-  Electric Capital's dataset once it is sent on.
+- A personal repository's URL shows your GitHub username publicly.
 
 ## 2. Create your file
 

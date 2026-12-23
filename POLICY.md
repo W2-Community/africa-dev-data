@@ -25,7 +25,11 @@ A repository is accepted when all of these hold:
    `Unclassified` for a maintainer to classify before merging. No
    `Unclassified` line is merged: if a maintainer can't tell the
    ecosystem, the pull request waits with `needs-classification` until
-   the contributor says.
+   the contributor says. If the ecosystem is missing from
+   `ecosystems.txt`, a maintainer files the repository under the closest
+   name in the list, usually the chain it runs on. Names aren't added by
+   hand: the list follows Electric Capital's, which the Developer Report
+   matches on.
 
 There is no requirement about where the authors live. Whether a
 contributor counts for an African country is decided later, from their own
@@ -79,17 +83,12 @@ adds a comment when it isn't obvious.
   The removal applies from the next quarterly release.
 - An organisation's repository is removed when the organisation asks.
 - Hashed Emergent's erasure requests are applied the same way.
-- **Electric Capital's dataset is separate.** If the repository was
-  already sent on to Electric Capital's open-dev-data, the next quarterly
-  pull request to them asks for its removal too. They review it on their
-  own schedule, and we can't remove it from their dataset ourselves.
 
 ## What the registry never contains
 
 - The registry never contains people's names, emails or profile links.
 - It lists only repositories. A personal repository's URL
-  (`github.com/<username>/<repo>`) does show its owner's username, in this
-  public repository and in Electric Capital's dataset once it is sent on.
-  That is why only the owner can add one.
+  (`github.com/<username>/<repo>`) does show its owner's username in this
+  public repository. That is why only the owner can add one.
 - Hashed Emergent's report never names a person, and names only
   organisation repositories.

@@ -1,18 +1,16 @@
 """
 Reads the registry: the migration files under migrations/.
 
-The format is Electric Capital's open-dev-data migration format, so an
-accepted file can be sent upstream unchanged:
+Each file is a list of commands, applied in file name order:
 
-    -- community: web3bridge          (optional header, our addition; EC ignores it)
+    -- community: web3bridge          (optional header)
     repadd Stellar https://github.com/org/repo #protocol
     repadd "BNB Chain" https://github.com/org/repo
     reprem Stellar https://github.com/org/repo      (removes a repo from an ecosystem)
 
-Rules taken from EC's parser (src/open_dev_data/taxonomy.py):
-  - a line whose first non-space character is "#" is a comment
-  - the keyword is the first six characters; anything else is ignored, which
-    is why "-- ..." comment lines are safe in EC's tool
+Rules:
+  - a line whose first non-space characters are "#" or "--" is a comment
+  - the keyword is the first six characters; an unknown one is an error
   - tokens split on whitespace; single or double quotes group a token
   - repadd takes an ecosystem, a URL and optional tags; reprem takes two
 
@@ -28,11 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UNCLASSIFIED = "Unclassified"
 
-# Commands a contributor may use. ecoadd/ecocon/ecodis/ecorem/ecomov/repmov are
-# Electric Capital keywords that change the taxonomy itself: maintainers only.
-CONTRIBUTOR_KEYWORDS = {"repadd", "reprem"}
-MAINTAINER_KEYWORDS = {"ecoadd", "ecocon", "ecodis", "ecorem", "ecomov", "repmov"}
-ALL_KEYWORDS = CONTRIBUTOR_KEYWORDS | MAINTAINER_KEYWORDS
+KEYWORDS = {"repadd", "reprem"}
 
 FILENAME = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{6})_([a-z0-9][a-z0-9_-]{0,63})$")
 TAG = re.compile(r"^#[a-z0-9][a-z0-9-]{0,39}$")
@@ -45,7 +39,7 @@ class ParseError(ValueError):
 
 
 def split(line: str) -> list[str]:
-    """EC's tokeniser: whitespace-separated, quotes group and are removed."""
+    """Whitespace-separated tokens; quotes group and are removed."""
     tokens, i, n = [], 0, len(line)
     while i < n:
         while i < n and line[i].isspace():
@@ -128,7 +122,7 @@ def parse_file(path: Path) -> Migration:
                 mig.community = c.group(1).lower()
             continue
         keyword = line[0:6]
-        if keyword not in ALL_KEYWORDS:
+        if keyword not in KEYWORDS:
             mig.errors.append(f"{path.name}:{no}: unknown command '{line[:20]}' (use repadd, reprem, or start a comment with --)")
             continue
         try:

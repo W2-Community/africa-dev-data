@@ -61,11 +61,11 @@ def check_whole(root: Path, report: Report) -> None:
         if mig.community and mig.community not in comms:
             report.errors.append(f"{mig.path.name}: unknown community '{mig.community}' (see communities.txt)")
     # Ecosystems are checked on what the registry holds now, not on every line ever merged. Migration
-    # files never change, so a name Electric Capital renames later must not fail the files that used it.
+    # files never change, so a name that is renamed later must not fail the files that used it.
     for r in state.repos():
         if r["ecosystem"] not in ecos:
-            report.errors.append(f"{r['url']} is listed under '{r['ecosystem']}', which is not in ecosystems.txt. If Electric Capital "
-                                 f"renamed it, move the repository in a new file: reprem it, then repadd it under the new name.")
+            report.errors.append(f"{r['url']} is listed under '{r['ecosystem']}', which is not in ecosystems.txt. If it was "
+                                 f"renamed, move the repository in a new file: reprem it, then repadd it under the new name.")
     report.notes.append(f"{len(migs)} migration files, {len(state.pairs)} repository-ecosystem entries.")
 
 
@@ -96,7 +96,7 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
         elif path == "ecosystems.txt" and status != "D":
             list_changed = True
     if list_changed:
-        # A maintainer refreshing the list moves the repositories under renamed names in the same pull
+        # A maintainer changing the list moves the repositories under renamed names in the same pull
         # request, so its files are checked against the new list. Only a maintainer's change counts.
         ecos = registry.ecosystems(head)
         report.notes.append("This pull request changes ecosystems.txt: its migration files are checked against the new list.")
@@ -129,14 +129,9 @@ def check_pr(base: Path, head: Path, diff: list[tuple[str, str]], author: str, o
         total_lines += len(mig.commands)
         for c in mig.commands:
             where = f"{path.name}:{c.line_no}"
-            if c.keyword in registry.MAINTAINER_KEYWORDS and not is_maintainer:
-                report.errors.append(f"{where}: '{c.keyword}' changes the ecosystem list and is for maintainers. Use repadd with an existing ecosystem, or Unclassified.")
-                continue
-            if c.keyword not in {"repadd", "reprem"}:
-                continue
             eco = c.args[0]
             # Only an addition needs a current name. A reprem names what is already listed (State.apply
-            # checks that), so a repository under a name Electric Capital has since renamed can still be removed.
+            # checks that), so a repository under a name that has since been renamed can still be removed.
             if c.keyword == "repadd" and eco not in ecos:
                 report.errors.append(f"{where}: unknown ecosystem '{eco}'. Pick one from ecosystems.txt, or write Unclassified and a maintainer will choose.")
             if c.args[1].rstrip("/") != c.url:

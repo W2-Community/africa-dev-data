@@ -4,7 +4,7 @@
 
 `python -m unittest discover tests` runs on every pull request and on
 every push to `main`. The tests cover the parser, each rule of the check,
-the crypto signals and the file sent to Electric Capital.
+the crypto signals and the ecosystem list.
 
 ## Test pull requests
 
