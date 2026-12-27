@@ -1,0 +1,10 @@
+-- community: web3africa
+-- Submitted by precious-akpan with tools/scan.py.
+repadd Uniswap https://github.com/precious-akpan/yield-subsidized-directional-hook
+repadd Monad https://github.com/precious-akpan/monad-metropolis-merchant-rails
+repadd Stacks https://github.com/precious-akpan/amm
+repadd Stacks https://github.com/precious-akpan/tic-tac-toe
+repadd Stacks https://github.com/precious-akpan/stacks-token-streaming
+repadd Ethereum https://github.com/precious-akpan/staking
+repadd Ethereum https://github.com/precious-akpan/staking-dapp
+repadd Ethereum https://github.com/precious-akpan/student-data
