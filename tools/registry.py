@@ -28,6 +28,10 @@ UNCLASSIFIED = "Unclassified"
 
 KEYWORDS = {"repadd", "reprem"}
 
+# Old community name -> current one. Merged files can't be edited, so a corrected name is applied when
+# they are read. A new submission that still uses the old name is credited to the current one too.
+RENAMED_COMMUNITIES = {"web3africa": "web3afrika"}
+
 FILENAME = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{6})_([a-z0-9][a-z0-9_-]{0,63})$")
 TAG = re.compile(r"^#[a-z0-9][a-z0-9-]{0,39}$")
 COMMUNITY = re.compile(r"^--\s*community:\s*([a-z0-9][a-z0-9-]{0,39})\s*$", re.I)
@@ -117,9 +121,11 @@ def parse_file(path: Path) -> Migration:
         if stripped.startswith("--"):
             c = COMMUNITY.match(stripped)
             if c:
-                if mig.community and mig.community != c.group(1).lower():
+                name = c.group(1).lower()
+                name = RENAMED_COMMUNITIES.get(name, name)
+                if mig.community and mig.community != name:
                     mig.errors.append(f"{path.name}:{no}: more than one community header")
-                mig.community = c.group(1).lower()
+                mig.community = name
             continue
         keyword = line[0:6]
         if keyword not in KEYWORDS:
