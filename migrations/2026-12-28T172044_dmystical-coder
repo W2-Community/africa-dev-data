@@ -1,0 +1,11 @@
+-- community: web3bridge
+repadd Stacks https://github.com/dmystical-coder/fundraising-dapp
+repadd Stacks https://github.com/dmystical-coder/stacks-token-streaming
+repadd Arbitrum https://github.com/dmystical-coder/contract-mind-arbitrum
+repadd Solana https://github.com/dmystical-coder/AI-inference-marketplace
+repadd Lisk https://github.com/dmystical-coder/mini-dex-app
+repadd Starknet https://github.com/dmystical-coder/liquid-bitcoin-yield-engine
+repadd Starknet https://github.com/dmystical-coder/walkscape-contract
+repadd Stellar https://github.com/dmystical-coder/soroban-timelock-savings-contract
+repadd Ethereum https://github.com/dmystical-coder/gasless-polls-dapp
+repadd Ethereum https://github.com/dmystical-coder/challenge-4-dex
