@@ -1,0 +1,21 @@
+-- Submitted by OTimileyin with tools/scan.py. Check each line before opening the pull request.
+-- Change Unclassified to an ecosystem from ecosystems.txt if you know it; otherwise a maintainer will.
+repadd Stellar https://github.com/kolocred-labs/kolocred-contracts
+repadd Stellar https://github.com/TrapTrace/soroban-error-explorer
+repadd Stellar https://github.com/cropvane/cropvane-web
+repadd Stellar https://github.com/solaroll/solaroll-meter-gateway
+repadd Stellar https://github.com/kolocred-labs/kolocred-app
+repadd Stellar https://github.com/stellar-schoolfees/schoolfees-contracts
+repadd Stellar https://github.com/TrapTrace/soroban-error-cli
+repadd Stellar https://github.com/cropvane/cropvane-oracle-adapter
+repadd Stellar https://github.com/cropvane/cropvane-contracts
+repadd Stellar https://github.com/claimplan/claimplan
+repadd Stellar https://github.com/solaroll/solaroll-operator-web
+repadd Stellar https://github.com/solaroll/solaroll-contracts
+repadd Stellar https://github.com/kolocred-labs/kolocred-credit-api
+repadd Stellar https://github.com/jisr-pay/jisr-sdk
+repadd Stellar https://github.com/jisr-pay/jisr-api
+repadd Stellar https://github.com/TrapTrace/traptrace-sdk
+repadd Stellar https://github.com/TrapTrace/soroban-error-index
+repadd Stellar https://github.com/LedgerParity/-ledger-parity-contract
+repadd Stellar https://github.com/stellar-schoolfees/schoolfees-app

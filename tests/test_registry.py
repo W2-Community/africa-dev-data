@@ -33,7 +33,7 @@ class Repo:
         for d in (self.base, self.head):
             (d / "migrations").mkdir(parents=True)
             (d / "ecosystems.txt").write_text("# header\nEthereum\nStellar\nBNB Chain\n")
-            (d / "communities.txt").write_text("web3bridge\nweb3africa\n")
+            (d / "communities.txt").write_text("web3bridge\nweb3afrika\n")
             (d / "MAINTAINERS").write_text("maintainer-one\n")
         self.add("2026-12-01T000000_seed", "repadd Stellar https://github.com/org-a/contracts #protocol\n", both=True)
 
@@ -151,6 +151,14 @@ class ValidatorTests(unittest.TestCase):
         d = self.r.add("2026-12-02T100000_a", "-- community: nobody\nrepadd Ethereum https://github.com/org/x\n")
         rep = self.r.run(d, "a", {"org/x": facts("org", "x")})
         self.assertTrue(any("unknown community" in e for e in rep.errors))
+
+    def test_old_community_name_is_credited_to_the_current_one(self):
+        for old, new in registry.RENAMED_COMMUNITIES.items():
+            d = self.r.add("2026-12-02T100000_a", f"-- community: {old}\nrepadd Ethereum https://github.com/org/x\n")
+            self.assertEqual(self.r.run(d, "a", {"org/x": facts("org", "x")}).errors, [])
+            self.assertEqual(registry.parse_file(self.r.head / "migrations" / "2026-12-02T100000_a").community, new)
+            self.assertIn(new, registry.communities())
+            self.assertNotIn(old, registry.communities())
 
     def test_duplicate_of_main(self):
         d = self.r.add("2026-12-02T100000_a", "repadd Stellar https://github.com/org-a/contracts\n")

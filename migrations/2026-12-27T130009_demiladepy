@@ -1,0 +1,39 @@
+-- community: web3africa
+-- Submitted by Demiladepy. Drafted with tools/scan.py, then checked by hand against each README.
+-- Ecosystem set from the chain the project actually deploys to, named in its README, rather than
+-- from the dependency signal alone. Where the chain is not in ecosystems.txt (Somnia for
+-- OracleArena, Circle's Arc for kd) the line uses the closest listed name, Ethereum, because the
+-- code is Solidity or EVM; a maintainer should move it if a better name exists.
+-- Nine repositories the scanner found were left out on purpose; the pull request says which and why.
+repadd Monad https://github.com/Demiladepy/meckling #protocol
+repadd Mezo https://github.com/Demiladepy/mezoir
+repadd Solana https://github.com/Demiladepy/zeta-labs #protocol
+repadd Concordium https://github.com/Demiladepy/Coin #protocol
+repadd Solana https://github.com/Demiladepy/long-tail-city
+repadd Celo https://github.com/Demiladepy/keyless
+repadd Starknet https://github.com/Demiladepy/btcmonitor
+repadd Sui https://github.com/Demiladepy/Suiecho
+repadd Solana https://github.com/Demiladepy/solctx #developer-tool
+repadd Ethereum https://github.com/Demiladepy/OracleArena #protocol
+repadd "BNB Chain" https://github.com/Demiladepy/openskill #developer-tool
+repadd Celo https://github.com/Demiladepy/x402-sla-escrow #protocol
+repadd Starknet https://github.com/Demiladepy/starknet-payroll
+repadd Base https://github.com/Demiladepy/Proofport
+repadd Solana https://github.com/Demiladepy/semantic
+repadd Solana https://github.com/Demiladepy/Kintsugi-Zen
+repadd Base https://github.com/Demiladepy/pledge
+repadd Solana https://github.com/Demiladepy/Mcgold #developer-tool
+repadd Solana https://github.com/Demiladepy/trustswap
+repadd Ethereum https://github.com/Demiladepy/kd
+repadd Solana https://github.com/Demiladepy/Settleguard
+repadd Base https://github.com/Demiladepy/stipend-fintech #protocol
+repadd Ethereum https://github.com/Demiladepy/cfo-agent
+repadd Ethereum https://github.com/Demiladepy/one-click-treasury #developer-tool
+repadd Mezo https://github.com/Demiladepy/mezorange
+repadd Tempo https://github.com/Demiladepy/tempopayroll
+repadd Ethereum https://github.com/Demiladepy/bugreport #developer-tool
+repadd Monad https://github.com/Demiladepy/agentmarket
+repadd Tether https://github.com/Demiladepy/Vouch
+repadd Ethereum https://github.com/Demiladepy/QAI
+repadd Sui https://github.com/Demiladepy/DEGENARCADE
+repadd Solana https://github.com/Demiladepy/agentauthority #protocol

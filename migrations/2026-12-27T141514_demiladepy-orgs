@@ -1,0 +1,56 @@
+-- community: web3africa
+-- Organisation repositories from 24 African web3 teams, submitted by Demiladepy.
+-- Every organisation was checked on GitHub for an African location, a website and a
+-- description before any of its repositories were listed: Nigeria, Kenya, South Africa.
+-- Every line is a public, non-fork, non-archived organisation repository with five or more
+-- commits and crypto code the check can see. Ecosystems are set from each README, not from
+-- the dependency signal alone. Repositories that looked like scaffolds, workshop exercises
+-- or copies of someone else's code were left out; the pull request lists them.
+repadd Bitcoin https://github.com/Conxian/conxian-gateway #protocol
+repadd Bitcoin https://github.com/Conxian/conxius-wallet #wallet
+repadd Bitcoin https://github.com/Conxian/conxius-enclave-sdk #sdk
+repadd Stacks https://github.com/Conxian/conxian-nexus #protocol
+repadd Bitcoin https://github.com/Conxian/lib-conxian-core #sdk
+repadd Stacks https://github.com/Conxian/conxian_market
+repadd Ethereum https://github.com/BleepEcosystem/BLEEP-v1 #protocol
+repadd Algorand https://github.com/FoodPrintLabs/foodprint
+repadd Algorand https://github.com/FoodPrintLabs/foodprint-website
+repadd Ethereum https://github.com/FoodPrintLabs/foodprint-eth
+repadd Algorand https://github.com/FoodPrintLabs/foodprint-algo
+repadd NEAR https://github.com/blockfuselabs/10kobo-backend
+repadd NEAR https://github.com/blockfuselabs/10kobo-frontend
+repadd Base https://github.com/blockfuselabs/BaseGecko-API
+repadd Ethereum https://github.com/blockfuselabs/precast-market-frontend
+repadd Ethereum https://github.com/blockfuselabs/blockguard #developer-tool
+repadd Ethereum https://github.com/Tujiajiri-Africa/AjiraPayFinance-Contracts #protocol
+repadd Ethereum https://github.com/Tujiajiri-Africa/AjiraPayFinance-Presale-UI
+repadd Ethereum https://github.com/Tujiajiri-Africa/v2-core #protocol
+repadd Ethereum https://github.com/safbc/Ethereum
+repadd Ethereum https://github.com/safbc/BlockchainInfrastructure
+repadd Base https://github.com/BlockYard1/Rare24-MiniApp
+repadd Ethereum https://github.com/BlockYard1/Rare24-Contracts
+repadd Ethereum https://github.com/ethereumAbuja/ethereum-abuja-website
+repadd Ethereum https://github.com/ethereumAbuja/donation-contract
+repadd Ethereum https://github.com/paymasters-io/contracts #protocol
+repadd Ethereum https://github.com/paymasters-io/dep-ui
+repadd Solana https://github.com/PsyberHQ/psyber
+repadd Solana https://github.com/ChuiNetwork/Chui #protocol
+repadd Solana https://github.com/Solana-Students-Africa/solana-students-africa
+repadd Solana https://github.com/Solana-Students-Africa/solana-students-quickstart #developer-tool
+repadd Ethereum https://github.com/CrossFi-Africa-Ecosystem/crossfi-africa
+repadd Ethereum https://github.com/ivorypay-org/vault-plugin-secrets-secp256k1 #developer-tool
+repadd Solana https://github.com/zypp-labs/web
+repadd Solana https://github.com/zypp-labs/zypp-pay
+repadd Stellar https://github.com/Timz-labs/stellarlend #protocol
+repadd Stellar https://github.com/vaultfox-labs/soroban-multisig-vault #protocol
+repadd Solana https://github.com/Bitrora/erasable-anchor #developer-tool
+repadd Solana https://github.com/Bitrora/sas-identity-reference #developer-tool
+repadd Ethereum https://github.com/OCTIO-Labs/octio #developer-tool
+repadd Starknet https://github.com/Rowell-Holdings/starkdiff #developer-tool
+repadd Ethereum https://github.com/web3zetech/w3zetech-DAO-CONTRACTS
+repadd Ethereum https://github.com/Daolity/smart-contract-library #sdk
+repadd Ethereum https://github.com/blockinit/cryptoBean
+repadd Ethereum https://github.com/Africas-Blockchain-Club/NFT_App
+repadd Ethereum https://github.com/Africas-Blockchain-Club/Blocksole
+repadd Bitcoin https://github.com/Africas-Blockchain-Club/blockchain-research-platform
+repadd Ethereum https://github.com/Africas-Blockchain-Club/abc_pay

@@ -1,0 +1,9 @@
+-- community: web3africa
+-- Submitted by Ipramking with tools/scan.py, reviewed by hand.
+-- engram was added by hand: the scanner does not recognise its Walrus client (@mysten-incubation/memwal).
+repadd Ethereum https://github.com/Ipramking/tally-arc #developer-tool
+repadd Stellar https://github.com/Ipramking/meridian-protocol #protocol
+repadd "Quai Network" https://github.com/Ipramking/qroute-aggregator #protocol
+repadd Walrus https://github.com/Ipramking/engram #developer-tool
+repadd Sui https://github.com/Ipramking/flurry-town
+repadd Base https://github.com/Ipramking/laser-ricochet
